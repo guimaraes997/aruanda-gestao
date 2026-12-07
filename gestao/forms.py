@@ -35,8 +35,11 @@ class CompraForm(forms.ModelForm):
             "fornecedor",
             "descricao",
             "data_compra",
+            "primeiro_vencimento",
             "valor_total",
-            "observacoes"
+            "forma_pagamento",
+            "quantidade_parcelas",
+            "observacoes",
         ]
 
         widgets = {
@@ -51,11 +54,22 @@ class CompraForm(forms.ModelForm):
                 "class": "form-control",
                 "type": "date"
             }),
+            "primeiro_vencimento": forms.DateInput(attrs={
+                "class": "form-control",
+                "type": "date"
+            }),
             "valor_total": forms.NumberInput(attrs={
                 "class": "form-control",
                 "placeholder": "0,00",
                 "step": "0.01",
                 "min": "0.01"
+            }),
+            "forma_pagamento": forms.Select(attrs={
+                "class": "form-select"
+            }),
+            "quantidade_parcelas": forms.NumberInput(attrs={
+                "class": "form-control",
+                "min": "1"
             }),
             "observacoes": forms.Textarea(attrs={
                 "class": "form-control",

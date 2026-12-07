@@ -1,4 +1,3 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -31,6 +30,7 @@
                                 <th>Fornecedor</th>
                                 <th>Data</th>
                                 <th>Valor total</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -40,6 +40,11 @@
                                     <td>{{ compra.fornecedor.nome }}</td>
                                     <td>{{ compra.data_compra|date:"d/m/Y" }}</td>
                                     <td>R$ {{ compra.valor_total|floatformat:2 }}</td>
+                                    <td>
+                                        <a href="{% url 'lista_parcelas' compra.id %}" class="btn btn-outline-primary btn-sm">
+                                            Ver parcelas
+                                        </a>
+                                    </td>
                                 </tr>
                             {% endfor %}
                         </tbody>
